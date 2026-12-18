@@ -6,6 +6,9 @@ public final class RainRules {
     public static final int ENDLESS_TICKS = 1_000_000_000;
     /** Endless rain is topped up again once its remaining time drops below this. */
     public static final int ENDLESS_REFILL_BELOW = 1000;
+    /** Average vanilla rain duration (uniform 12000-24000 ticks), used when the
+     *  remaining time is not readable through the public API. */
+    public static final int VANILLA_AVG_RAIN_TICKS = 18000;
 
     /** Raw JSON shape of rainlonger.json; null fields mean "use the default". */
     public static final class RawConfig {

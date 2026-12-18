@@ -26,6 +26,11 @@ class RainRulesTest {
     }
 
     @Test
+    void averageVanillaRainIsTheDefaultBase() {
+        assertEquals(54000, RainRules.extendedDuration(RainRules.VANILLA_AVG_RAIN_TICKS, 3.0, 0, 0));
+    }
+
+    @Test
     void durationIsNeverEndlessByAccident() {
         assertEquals(RainRules.ENDLESS_TICKS, RainRules.extendedDuration(Integer.MAX_VALUE, 2.0, 0, 0));
     }

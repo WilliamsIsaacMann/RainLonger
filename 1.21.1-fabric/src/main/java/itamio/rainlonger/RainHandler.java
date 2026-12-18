@@ -16,7 +16,7 @@ public final class RainHandler {
         }
         boolean raining = level.isRaining();
         if (RainConfig.alwaysRain()) {
-            if (!raining || level.getLevelData().getRainTime() < RainRules.ENDLESS_REFILL_BELOW) {
+            if (!raining) {
                 level.setWeatherParameters(0, RainRules.ENDLESS_TICKS, true, level.isThundering());
             }
             return;
@@ -28,7 +28,7 @@ public final class RainHandler {
             return;
         }
         if (raining && !wasRaining) {
-            int base = level.getLevelData().getRainTime();
+            int base = RainRules.VANILLA_AVG_RAIN_TICKS;
             level.setWeatherParameters(0, RainRules.extendedDuration(
                     base,
                     RainConfig.rainMultiplier(),
