@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "rainlonger",
+  "version": "${version}",
+  "name": "Longer Rain",
+  "description": "Rain lasts longer (or shorter) - configurable duration, including endless rain or endless clear skies.",
+  "authors": [
+    "Itamio"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "itamio.rainlonger.RainLongerMod"
+    ]
+  },
+  
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=21"
+  },
+  "icon": "icon.png"
+}

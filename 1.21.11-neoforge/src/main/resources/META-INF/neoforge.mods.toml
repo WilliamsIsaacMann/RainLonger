@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+displayTest="IGNORE_SERVER_VERSION"
+
+[[mods]]
+modId="rainlonger"
+version="1.0.0"
+displayName="Longer Rain"
+logoFile="mod_icon.png"
+authors="Itamio"
+description='''Rain lasts longer (or shorter) - configurable duration, including endless rain or endless clear skies.'''
+
+[[dependencies.rainlonger]]
+    modId="neoforge"
+    mandatory=true
+    versionRange="[1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.rainlonger]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.21.11,1.21.12)"
+    ordering="NONE"
+    side="BOTH"
