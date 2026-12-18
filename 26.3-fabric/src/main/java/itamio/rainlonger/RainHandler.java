@@ -2,6 +2,7 @@ package itamio.rainlonger;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.WeatherData;
 
 /** Extends, shortens or pins the rain duration (Fabric). */
 public final class RainHandler {
@@ -14,26 +15,29 @@ public final class RainHandler {
         if (level.dimension() != Level.OVERWORLD || !RainConfig.enabled()) {
             return;
         }
-        boolean raining = level.isRaining();
+        WeatherData weather = level.getWeatherData();
+        boolean raining = weather.isRaining();
         if (RainConfig.alwaysRain()) {
             if (!raining) {
-                level.setWeatherParameters(0, RainRules.ENDLESS_TICKS, true, level.isThundering());
+                weather.setRaining(true);
+                weather.setRainTime(RainRules.ENDLESS_TICKS);
             }
             return;
         }
         if (RainConfig.neverRain()) {
             if (raining) {
-                level.setWeatherParameters(RainRules.ENDLESS_TICKS, 0, false, false);
+                weather.setRaining(false);
+                weather.setRainTime(1000);
             }
             return;
         }
         if (raining && !wasRaining) {
             int base = RainRules.VANILLA_AVG_RAIN_TICKS;
-            level.setWeatherParameters(0, RainRules.extendedDuration(
+            weather.setRainTime(RainRules.extendedDuration(
                     base,
                     RainConfig.rainMultiplier(),
                     RainConfig.minRainTicks(),
-                    RainConfig.maxRainTicks()), true, level.isThundering());
+                    RainConfig.maxRainTicks()));
         }
         wasRaining = raining;
     }

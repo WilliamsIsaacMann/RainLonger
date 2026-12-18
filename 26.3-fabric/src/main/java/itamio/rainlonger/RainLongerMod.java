@@ -11,6 +11,6 @@ public class RainLongerMod implements ModInitializer {
     @Override
     public void onInitialize() {
         RainConfig.load(FabricLoader.getInstance().getConfigDir().resolve("rainlonger.json"));
-        ServerTickEvents.END_WORLD_TICK.register(RainHandler::onWorldTick);
+        ServerTickEvents.END_LEVEL_TICK.register(RainHandler::onWorldTick);
     }
 }
